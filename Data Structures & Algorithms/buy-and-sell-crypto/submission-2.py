@@ -1,0 +1,14 @@
+class Solution:
+    def maxProfit(self, prices: list[int]) -> int:
+        # uve gotta find the min 
+        # and then keep computing price - min and then keeping the max profit 
+        min_price = float('inf')
+        max_profit = 0
+
+        for price in prices:
+            max_profit = max(max_profit, price-min_price)
+            min_price = min(min_price, price)
+        
+        return max_profit
+
+
